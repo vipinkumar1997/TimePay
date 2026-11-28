@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, BooleanField, FloatField, DateField, SelectField, TimeField
-from wtforms.validators import DataRequired, Length, Email, EqualTo, ValidationError, Optional
+from wtforms.validators import DataRequired, Length, Email, EqualTo, ValidationError, Optional, NumberRange
 from app.models import User
 
 class RegistrationForm(FlaskForm):
@@ -9,7 +9,7 @@ class RegistrationForm(FlaskForm):
     employee_id = StringField('Employee ID', validators=[DataRequired(), Length(min=2, max=20)])
     designation = StringField('Designation', validators=[DataRequired()])
     department = StringField('Department', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
+    password = PasswordField('Password', validators=[DataRequired(), Length(min=8, message='Password must be at least 8 characters long.')])
     confirm_password = PasswordField('Confirm Password', validators=[DataRequired(), EqualTo('password')])
     submit = SubmitField('Sign Up')
 
@@ -22,7 +22,7 @@ class RegistrationForm(FlaskForm):
         user = User.query.filter_by(email=email.data).first()
         if user:
             raise ValidationError('That email is taken. Please choose a different one.')
-    
+
     def validate_employee_id(self, employee_id):
         user = User.query.filter_by(employee_id=employee_id.data).first()
         if user:
@@ -40,22 +40,13 @@ class UpdateAccountForm(FlaskForm):
     employee_id = StringField('Employee ID', validators=[DataRequired(), Length(min=2, max=20)])
     designation = StringField('Designation', validators=[DataRequired()])
     department = StringField('Department', validators=[DataRequired()])
-    monthly_salary = FloatField('Monthly Salary (INR)', validators=[DataRequired()])
-    ot_rate = FloatField('Overtime Rate (per hour in INR)', validators=[DataRequired()])
+    monthly_salary = FloatField('Monthly Salary (INR)', validators=[DataRequired(), NumberRange(min=0)])
+    ot_rate = FloatField('Overtime Rate (per hour in INR)', validators=[DataRequired(), NumberRange(min=0)])
     submit = SubmitField('Update')
-
-    def validate_username(self, username):
-        # Check if username is different from current user's username
-        # This validation logic needs 'current_user' which is not available here directly
-        # We will handle this in the route or pass current_user
-        pass 
-
-    def validate_email(self, email):
-        pass
 
 class OvertimeForm(FlaskForm):
     date = DateField('Date', validators=[DataRequired()])
-    hours = FloatField('Hours', validators=[DataRequired()])
+    hours = FloatField('Hours', validators=[DataRequired(), NumberRange(min=0.5, max=24, message='Overtime hours must be between 0.5 and 24.')])
     submit = SubmitField('Add Overtime')
 
 class AttendanceForm(FlaskForm):
@@ -64,3 +55,9 @@ class AttendanceForm(FlaskForm):
     in_time = TimeField('In Time', validators=[Optional()])
     out_time = TimeField('Out Time', validators=[Optional()])
     submit = SubmitField('Add Attendance')
+
+class ChangePasswordForm(FlaskForm):
+    current_password = PasswordField('Current Password', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired(), Length(min=8, message='Password must be at least 8 characters long.')])
+    confirm_password = PasswordField('Confirm New Password', validators=[DataRequired(), EqualTo('new_password')])
+    submit = SubmitField('Update Password')

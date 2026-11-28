@@ -1,1 +1,1 @@
-web: gunicorn --bind 0.0.0.0:10000 run:app
+web: gunicorn run:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 90
