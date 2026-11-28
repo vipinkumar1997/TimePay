@@ -1,15 +1,17 @@
 import os
+import secrets
+
 from app import app, db, bcrypt
 from app.models import User
 
+
 def create_admin():
     with app.app_context():
-        db.create_all() # Ensure tables exist with new schema
-        
+        db.create_all()
+
         admin_email = os.environ.get('ADMIN_EMAIL', 'admin@timepay.com')
-        admin_password = os.environ.get('ADMIN_PASSWORD', 'admin123')
-        
-        # Check if admin exists
+        admin_password = os.environ.get('ADMIN_PASSWORD') or secrets.token_urlsafe(12)
+
         admin = User.query.filter_by(email=admin_email).first()
         if not admin:
             hashed_password = bcrypt.generate_password_hash(admin_password).decode('utf-8')
@@ -30,8 +32,10 @@ def create_admin():
             print("Super Admin user created successfully.")
             print(f"Email: {admin_email}")
             print(f"Password: {admin_password}")
+            print("Set ADMIN_PASSWORD env var next time to choose your own password.")
         else:
             print("Admin user already exists.")
+
 
 if __name__ == '__main__':
     create_admin()

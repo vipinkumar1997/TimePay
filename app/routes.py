@@ -2,9 +2,9 @@ import os
 import secrets
 import calendar
 from datetime import datetime, date
-from flask import render_template, url_for, flash, redirect, request, send_file, Response
+from flask import render_template, url_for, flash, redirect, request, session, send_file, Response
 from app import app, db, bcrypt
-from app.forms import RegistrationForm, LoginForm, UpdateAccountForm, OvertimeForm, AttendanceForm
+from app.forms import RegistrationForm, LoginForm, UpdateAccountForm, OvertimeForm, AttendanceForm, ChangePasswordForm
 from app.models import User, Overtime, Attendance
 from flask_login import login_user, current_user, logout_user, login_required
 import pandas as pd
@@ -13,6 +13,14 @@ from fpdf import FPDF
 
 from functools import wraps
 from flask import abort
+from urllib.parse import urlsplit
+
+
+def is_safe_redirect_url(target):
+    if not target:
+        return False
+    parts = urlsplit(target)
+    return not parts.scheme and not parts.netloc and target.startswith('/')
 
 def admin_required(f):
     @wraps(f)
@@ -160,7 +168,9 @@ def admin_dashboard():
 @login_required
 @admin_required
 def delete_user(user_id):
-    user = User.query.get_or_404(user_id)
+    user = db.session.get(User, user_id)
+    if user is None:
+        abort(404)
     if user.role == 'super_admin':
         flash('Cannot delete Super Admin.', 'danger')
         return redirect(url_for('admin_dashboard'))
@@ -174,7 +184,9 @@ def delete_user(user_id):
 @login_required
 @admin_required
 def block_user(user_id):
-    user = User.query.get_or_404(user_id)
+    user = db.session.get(User, user_id)
+    if user is None:
+        abort(404)
     if user.role == 'super_admin':
         flash('Cannot block Super Admin.', 'danger')
         return redirect(url_for('admin_dashboard'))
@@ -189,9 +201,18 @@ def block_user(user_id):
 @login_required
 @admin_required
 def impersonate_user(user_id):
-    user = User.query.get_or_404(user_id)
+    user = db.session.get(User, user_id)
+    if user is None:
+        abort(404)
+    if user.role == 'super_admin':
+        flash('Cannot impersonate another Super Admin.', 'danger')
+        return redirect(url_for('admin_dashboard'))
+    if user.is_blocked:
+        flash('Cannot impersonate a blocked user.', 'danger')
+        return redirect(url_for('admin_dashboard'))
+    session['impersonator_id'] = current_user.id
     login_user(user)
-    flash(f'You are now logged in as {user.username}.', 'info')
+    flash(f'You are now logged in as {user.username}. Use Logout to return to your admin account.', 'info')
     return redirect(url_for('dashboard'))
 
 @app.route("/register", methods=['GET', 'POST'])
@@ -206,7 +227,8 @@ def register():
         hashed_password = bcrypt.generate_password_hash(form.password.data).decode('utf-8')
         user = User(username=form.username.data, email=form.email.data, password=hashed_password,
                     employee_id=form.employee_id.data, designation=form.designation.data, department=form.department.data,
-                    is_admin=is_first_user) # First user is admin
+                    is_admin=is_first_user,
+                    role='super_admin' if is_first_user else 'user') # First user is admin
         db.session.add(user)
         db.session.commit()
         flash('Your account has been created! You can now log in', 'success')
@@ -231,32 +253,48 @@ def login():
             
             login_user(user, remember=form.remember.data)
             next_page = request.args.get('next')
-            return redirect(next_page) if next_page else redirect(url_for('dashboard'))
+            if is_safe_redirect_url(next_page):
+                return redirect(next_page)
+            return redirect(url_for('dashboard'))
         else:
             flash('Login Unsuccessful. Please check email and password', 'danger')
     return render_template('login.html', title='Login', form=form)
 
 @app.route("/logout")
 def logout():
+    impersonator_id = session.pop('impersonator_id', None)
     logout_user()
+    if impersonator_id:
+        admin = db.session.get(User, impersonator_id)
+        if admin and not admin.is_blocked:
+            login_user(admin)
+            flash('Returned to your admin account.', 'info')
+            return redirect(url_for('admin_dashboard'))
     return redirect(url_for('login'))
 
 @app.route("/profile", methods=['GET', 'POST'])
 @login_required
 def profile():
     form = UpdateAccountForm()
+    pw_form = ChangePasswordForm()
     if form.validate_on_submit():
         if form.username.data != current_user.username:
             user = User.query.filter_by(username=form.username.data).first()
             if user:
                 flash('That username is taken. Please choose a different one.', 'danger')
-                return render_template('profile.html', title='Profile', form=form)
+                return render_template('profile.html', title='Profile', form=form, pw_form=pw_form)
         
         if form.email.data != current_user.email:
             user = User.query.filter_by(email=form.email.data).first()
             if user:
                 flash('That email is taken. Please choose a different one.', 'danger')
-                return render_template('profile.html', title='Profile', form=form)
+                return render_template('profile.html', title='Profile', form=form, pw_form=pw_form)
+
+        if form.employee_id.data != current_user.employee_id:
+            user = User.query.filter_by(employee_id=form.employee_id.data).first()
+            if user:
+                flash('That Employee ID is already registered.', 'danger')
+                return render_template('profile.html', title='Profile', form=form, pw_form=pw_form)
 
         current_user.username = form.username.data
         current_user.email = form.email.data
@@ -276,7 +314,7 @@ def profile():
         form.department.data = current_user.department
         form.monthly_salary.data = current_user.monthly_salary
         form.ot_rate.data = current_user.ot_rate
-    return render_template('profile.html', title='Profile', form=form)
+    return render_template('profile.html', title='Profile', form=form, pw_form=pw_form)
 
 @app.route("/add_ot", methods=['GET', 'POST'])
 @login_required
@@ -333,7 +371,10 @@ def attendance():
         return redirect(url_for('attendance'))
     
     # Show attendance history
-    attendances = Attendance.query.filter_by(user_id=current_user.id).order_by(Attendance.date.desc()).all()
+    page = request.args.get('page', 1, type=int)
+    attendances = Attendance.query.filter_by(user_id=current_user.id)\
+        .order_by(Attendance.date.desc())\
+        .paginate(page=page, per_page=20, error_out=False)
     return render_template('attendance.html', title='Attendance', form=form, attendances=attendances)
 
 @app.route("/delete_ot/<int:ot_id>", methods=['POST'])
@@ -388,13 +429,11 @@ def export_excel():
         ot_amount = ot_hours * current_user.ot_rate
         status = att.status if att else 'Absent' # Default to absent if no record? Or just empty.
         
-        # Daily Salary Calculation (Approximate based on 30 days for simplicity in this row-by-row view)
-        # A better approach is to just list the data and let the user sum it up, 
-        # BUT the user asked for "Total Pay" to be added.
-        # Let's add a "Daily Earnings" column = (Monthly/30 if Present) + OT Amount
-        daily_base = current_user.monthly_salary / 30 if status == 'Present' else 0
+        # Daily Salary Calculation (based on actual days in the month, same as dashboard)
+        days_in_month = calendar.monthrange(d.year, d.month)[1]
+        daily_base = current_user.monthly_salary / days_in_month if status == 'Present' else 0
         total_daily_pay = daily_base + ot_amount
-        
+
         data.append({
             'Date': d,
             'Status': status,
@@ -418,14 +457,17 @@ def export_excel():
 @app.route("/change_password", methods=['POST'])
 @login_required
 def change_password():
-    new_password = request.form.get('new_password')
-    if new_password:
-        hashed_password = bcrypt.generate_password_hash(new_password).decode('utf-8')
-        current_user.password = hashed_password
-        db.session.commit()
-        flash('Password updated successfully!', 'success')
-    else:
-        flash('Password cannot be empty.', 'danger')
+    form = ChangePasswordForm()
+    if form.validate_on_submit():
+        if not bcrypt.check_password_hash(current_user.password, form.current_password.data):
+            flash('Current password is incorrect.', 'danger')
+        elif bcrypt.check_password_hash(current_user.password, form.new_password.data):
+            flash('New password must be different from the current password.', 'danger')
+        else:
+            hashed_password = bcrypt.generate_password_hash(form.new_password.data).decode('utf-8')
+            current_user.password = hashed_password
+            db.session.commit()
+            flash('Password updated successfully!', 'success')
     return redirect(url_for('profile'))
 
 @app.route("/export_pdf")
@@ -469,9 +511,10 @@ def export_pdf():
         ot_amount = ot_hours * current_user.ot_rate
         status = att.status if att else 'Absent'
         
-        daily_base = current_user.monthly_salary / 30 if status == 'Present' else 0
+        days_in_month = calendar.monthrange(d.year, d.month)[1]
+        daily_base = current_user.monthly_salary / days_in_month if status == 'Present' else 0
         total_daily_pay = daily_base + ot_amount
-        
+
         total_ot_amt += ot_amount
         total_salary_amt += total_daily_pay
         

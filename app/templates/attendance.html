@@ -85,7 +85,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {% for att in attendances %}
+                            {% for att in attendances.items %}
                             <tr>
                                 <td>{{ att.date }}</td>
                                 <td>
@@ -104,6 +104,27 @@
                         </tbody>
                     </table>
                 </div>
+                {% if attendances.pages > 1 %}
+                <nav aria-label="Attendance pages" class="mt-3">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item {{ 'disabled' if not attendances.has_prev }}">
+                            <a class="page-link" href="{{ url_for('attendance', page=attendances.prev_num) if attendances.has_prev else '#' }}">Previous</a>
+                        </li>
+                        {% for p in attendances.iter_pages() %}
+                            {% if p %}
+                            <li class="page-item {{ 'active' if p == attendances.page }}">
+                                <a class="page-link" href="{{ url_for('attendance', page=p) }}">{{ p }}</a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                            {% endif %}
+                        {% endfor %}
+                        <li class="page-item {{ 'disabled' if not attendances.has_next }}">
+                            <a class="page-link" href="{{ url_for('attendance', page=attendances.next_num) if attendances.has_next else '#' }}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+                {% endif %}
             </div>
         </div>
     </div>
