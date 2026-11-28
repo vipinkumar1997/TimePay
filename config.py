@@ -2,9 +2,11 @@ import os
 
 
 def _database_uri():
-    uri = os.environ.get('DATABASE_URL', 'sqlite:///site.db')
+    uri = os.environ.get('DATABASE_URL') or 'sqlite:///site.db'
     if uri.startswith('postgres://'):
         uri = uri.replace('postgres://', 'postgresql://', 1)
+    if uri.startswith('postgresql://'):
+        uri = uri.replace('postgresql://', 'postgresql+psycopg2://', 1)
     return uri
 
 
