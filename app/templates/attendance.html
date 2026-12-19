@@ -100,6 +100,8 @@
                                 <td>{{ att.in_time.strftime('%H:%M') if att.in_time else '-' }}</td>
                                 <td>{{ att.out_time.strftime('%H:%M') if att.out_time else '-' }}</td>
                             </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center text-muted py-4">No attendance records yet.</td></tr>
                             {% endfor %}
                         </tbody>
                     </table>
@@ -109,3 +111,4 @@
     </div>
 </div>
 {% endblock %}
+
