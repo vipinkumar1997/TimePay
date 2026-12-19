@@ -101,7 +101,7 @@ def history():
     
     return render_template('history.html', title='History', 
                            overtimes=overtimes, attendances=attendances,
-                           month=month, year=year,
+                           month=month, year=year, current_year=now.year,
                            total_ot_hours=total_ot_hours, total_ot_money=total_ot_money,
                            attendance_days=attendance_days, total_salary=total_salary)
 
@@ -555,3 +555,4 @@ def add_security_headers(response):
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['X-XSS-Protection'] = '1; mode=block'
     return response
+
