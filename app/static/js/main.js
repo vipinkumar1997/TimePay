@@ -35,6 +35,7 @@ function syncNavbarHeight() {
 function setupSidebar() {
     const toggle = document.getElementById('sidebarToggle');
     const sidebar = document.getElementById('appSidebar');
+    const closeToggle = document.getElementById('sidebarClose');
     const backdrop = document.getElementById('sidebarBackdrop');
     if (!toggle || !sidebar) {
         return;
@@ -61,6 +62,18 @@ function setupSidebar() {
             toggle.setAttribute('aria-expanded', String(!isCollapsed));
         }
     });
+
+    if (closeToggle) {
+        closeToggle.addEventListener('click', () => {
+            if (mobileQuery.matches) {
+                closeSidebar();
+            } else {
+                document.body.classList.add('sidebar-collapsed');
+                syncToggle();
+            }
+            toggle.focus();
+        });
+    }
 
     if (backdrop) {
         backdrop.addEventListener('click', closeSidebar);
@@ -124,3 +137,4 @@ document.addEventListener('DOMContentLoaded', () => {
     setupSidebar();
     setupPageTransitions();
 });
+
