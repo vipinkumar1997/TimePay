@@ -47,6 +47,7 @@ function setupSidebar() {
             ? document.body.classList.contains('sidebar-open')
             : !document.body.classList.contains('sidebar-collapsed');
         toggle.setAttribute('aria-expanded', String(isExpanded));
+        toggle.setAttribute('aria-label', isExpanded ? 'Hide navigation' : 'Open navigation');
     };
     const closeSidebar = () => {
         document.body.classList.remove('sidebar-open');
@@ -55,11 +56,11 @@ function setupSidebar() {
 
     toggle.addEventListener('click', () => {
         if (mobileQuery.matches) {
-            const isOpen = document.body.classList.toggle('sidebar-open');
-            toggle.setAttribute('aria-expanded', String(isOpen));
+            document.body.classList.toggle('sidebar-open');
+            syncToggle();
         } else {
-            const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
-            toggle.setAttribute('aria-expanded', String(!isCollapsed));
+            document.body.classList.toggle('sidebar-collapsed');
+            syncToggle();
         }
     });
 
@@ -137,4 +138,5 @@ document.addEventListener('DOMContentLoaded', () => {
     setupSidebar();
     setupPageTransitions();
 });
+
 
