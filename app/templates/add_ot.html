@@ -47,17 +47,19 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        flatpickr("#inline-calendar", {
+        const dateInput = document.getElementById("selected-date");
+        const calendar = flatpickr("#inline-calendar", {
             inline: true,
             dateFormat: "Y-m-d",
-            defaultDate: "today",
+            defaultDate: dateInput.value || "today",
             maxDate: "today",
             onChange: function(selectedDates, dateStr, instance) {
-                document.getElementById('selected-date').value = dateStr;
+                dateInput.value = dateStr;
             }
         });
-        // Set initial value
-        document.getElementById('selected-date').value = new Date().toISOString().split('T')[0];
+        // Use the calendar's local date and retain submitted dates after validation errors.
+        dateInput.value = calendar.input.value;
     });
 </script>
 {% endblock %}
+
