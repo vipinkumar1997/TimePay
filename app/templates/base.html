@@ -22,12 +22,12 @@
                 </button>
                 {% endif %}
                 <a class="navbar-brand logo-lockup" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">
-                    <img src="{{ url_for('static', filename='images/timepay-logo.png') }}" alt="TimePay" class="brand-logo">
                     <span class="logo-clock" data-live-clock role="img" aria-label="Current local time">
                         <span class="logo-clock-hand logo-clock-hour" data-clock-hour></span>
                         <span class="logo-clock-hand logo-clock-minute" data-clock-minute></span>
                         <span class="logo-clock-hand logo-clock-second" data-clock-second></span>
                     </span>
+                    <img src="{{ url_for('static', filename='images/timepay-wordmark.png') }}" alt="TimePay" class="brand-logo logo-wordmark">
                 </a>
             </div>
             <div class="d-flex align-items-center gap-2">

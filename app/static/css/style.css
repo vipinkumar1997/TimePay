@@ -170,6 +170,7 @@ body {
     position: relative;
     display: inline-flex;
     align-items: center;
+    gap: 6px;
 }
 
 .logo-lockup .brand-logo {
@@ -177,17 +178,13 @@ body {
 }
 
 .logo-clock {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 1;
-    width: 28px;
-    height: 28px;
+    position: relative;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
     pointer-events: none;
     background: #fff;
     border-radius: 50%;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, .15);
-    transform: translateY(-50%);
 }
 
 .logo-clock::after {
@@ -196,8 +193,8 @@ body {
     top: 50%;
     left: 50%;
     z-index: 2;
-    width: 4px;
-    height: 4px;
+    width: 2px;
+    height: 2px;
     background: #212529;
     border-radius: 50%;
     transform: translate(-50%, -50%);
@@ -215,21 +212,21 @@ body {
 
 .logo-clock-hour {
     width: 2px;
-    height: 8px;
+    height: 5px;
     margin-left: -1px;
 }
 
 .logo-clock-minute {
-    width: 2px;
-    height: 11px;
-    margin-left: -1px;
+    width: 1px;
+    height: 7px;
+    margin-left: -.5px;
 }
 
 .logo-clock-second {
     width: 1px;
-    height: 12px;
+    height: 8px;
     margin-left: -.5px;
-    background: #dc3545;
+    background: #212529;
 }
 
 .app-layout {
@@ -340,21 +337,26 @@ body {
         height: 34px;
     }
 
+    .logo-lockup {
+        gap: 4px;
+    }
+
     .logo-clock {
-        width: 24px;
-        height: 24px;
+        flex-basis: 14px;
+        width: 14px;
+        height: 14px;
     }
 
     .logo-clock-hour {
-        height: 7px;
+        height: 4px;
     }
 
     .logo-clock-minute {
-        height: 9px;
+        height: 5px;
     }
 
     .logo-clock-second {
-        height: 10px;
+        height: 6px;
     }
 
     .app-main {
