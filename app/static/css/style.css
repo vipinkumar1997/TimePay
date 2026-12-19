@@ -362,3 +362,101 @@ body {
     }
 }
 
+:root {
+    --navbar-height: 74px;
+    --sidebar-width: 250px;
+}
+
+body {
+    padding-top: var(--navbar-height);
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1030;
+}
+
+.app-layout {
+    display: block;
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+.sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    bottom: 0;
+    left: 0;
+    z-index: 1020;
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: transform .3s ease, visibility .3s ease;
+}
+
+.app-main {
+    margin-left: var(--sidebar-width);
+    transition: margin-left .3s ease;
+}
+
+.app-layout.no-sidebar .app-main,
+body.sidebar-collapsed .app-main {
+    margin-left: 0;
+}
+
+body.sidebar-collapsed .sidebar {
+    visibility: hidden;
+    transform: translateX(-100%);
+}
+
+.app-main > .container-fluid {
+    animation: page-enter .35s ease;
+    transition: opacity .15s ease, transform .15s ease;
+}
+
+body.page-leaving .app-main > .container-fluid {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        top: var(--navbar-height);
+        z-index: 1045;
+        visibility: hidden;
+        transform: translateX(-100%);
+    }
+
+    .app-main,
+    body.sidebar-collapsed .app-main {
+        margin-left: 0;
+    }
+
+    body.sidebar-open .sidebar {
+        visibility: visible;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .app-main,
+    .app-main > .container-fluid {
+        transition: none;
+        animation: none;
+    }
+}
+
