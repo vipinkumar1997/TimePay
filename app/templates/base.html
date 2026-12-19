@@ -16,7 +16,7 @@
         <div class="container-fluid">
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 {% if current_user.is_authenticated %}
-                <button class="btn btn-outline-light btn-sm" type="button" id="sidebarToggle" aria-controls="appSidebar" aria-expanded="true">
+                <button class="sidebar-open-toggle" type="button" id="sidebarToggle" aria-controls="appSidebar" aria-expanded="true" aria-label="Open navigation">
                     <i class="fas fa-bars" aria-hidden="true"></i>
                     <span class="visually-hidden">Toggle navigation</span>
                 </button>
@@ -54,7 +54,15 @@
     <div class="app-layout{% if not current_user.is_authenticated %} no-sidebar{% endif %}">
         {% if current_user.is_authenticated %}
         <aside class="sidebar" id="appSidebar">
-            <div class="sidebar-title">Menu</div>
+            <div class="sidebar-header">
+                <div>
+                    <span class="sidebar-title">WORKSPACE</span>
+                    <span class="sidebar-caption">Navigation</span>
+                </div>
+                <button class="sidebar-close-toggle" type="button" id="sidebarClose" aria-controls="appSidebar" aria-label="Hide navigation" title="Hide navigation">
+                    <i class="fas fa-angles-left" aria-hidden="true"></i>
+                </button>
+            </div>
             <ul class="nav flex-column">
                 <li class="nav-item">
                     <a class="nav-link{% if request.endpoint == 'dashboard' %} active{% endif %}" href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt me-2" aria-hidden="true"></i>Dashboard</a>
@@ -99,4 +107,5 @@
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
+
 
