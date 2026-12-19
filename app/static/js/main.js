@@ -5,13 +5,23 @@ function updateLiveClock() {
     }
 
     const now = new Date();
-    clock.textContent = now.toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
+    const second = now.getSeconds();
+    const minute = now.getMinutes() + second / 60;
+    const hour = (now.getHours() % 12) + minute / 60;
+    const hands = {
+        '[data-clock-second]': second * 6,
+        '[data-clock-minute]': minute * 6,
+        '[data-clock-hour]': hour * 30
+    };
+
+    Object.entries(hands).forEach(([selector, angle]) => {
+        const hand = clock.querySelector(selector);
+        if (hand) {
+            hand.style.transform = `rotate(${angle}deg)`;
+        }
     });
-    clock.dateTime = now.toISOString();
+
+    clock.setAttribute('aria-label', `Current local time: ${now.toLocaleTimeString()}`);
     clock.title = `Local time: ${now.toLocaleString()}`;
 }
 

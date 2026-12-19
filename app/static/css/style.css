@@ -166,16 +166,70 @@ body {
     width: auto;
 }
 
-.live-clock {
+.logo-lockup {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    color: #fff;
-    background: rgba(255, 255, 255, .1);
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: .5rem;
-    padding: .35rem .6rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+}
+
+.logo-lockup .brand-logo {
+    display: block;
+}
+
+.logo-clock {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .15);
+    transform: translateY(-50%);
+}
+
+.logo-clock::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 4px;
+    height: 4px;
+    background: #212529;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo-clock-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    display: block;
+    background: #212529;
+    border-radius: 2px;
+    transform-origin: 50% 100%;
+}
+
+.logo-clock-hour {
+    width: 2px;
+    height: 8px;
+    margin-left: -1px;
+}
+
+.logo-clock-minute {
+    width: 2px;
+    height: 11px;
+    margin-left: -1px;
+}
+
+.logo-clock-second {
+    width: 1px;
+    height: 12px;
+    margin-left: -.5px;
+    background: #dc3545;
 }
 
 .app-layout {
@@ -286,9 +340,21 @@ body {
         height: 34px;
     }
 
-    .live-clock {
-        padding: .25rem .45rem;
-        font-size: .75rem;
+    .logo-clock {
+        width: 24px;
+        height: 24px;
+    }
+
+    .logo-clock-hour {
+        height: 7px;
+    }
+
+    .logo-clock-minute {
+        height: 9px;
+    }
+
+    .logo-clock-second {
+        height: 10px;
     }
 
     .app-main {
