@@ -573,3 +573,23 @@ body.sidebar-collapsed .logo-lockup .brand-name { display: none; }
     body.sidebar-open .logo-lockup .brand-name { display: block; }
 }
 
+
+/* Form controls, tables and keyboard access */
+.form-select { padding-right: 2.75rem; background-position: right .8rem center; }
+.form-select.is-invalid { padding-right: 4.25rem; }
+.history-filter { display: grid; gap: .3rem; color: #526582; font-size: .75rem; font-weight: 650; }
+.history-filter .form-select { min-width: 6.3rem; color: #17233c; font-size: .95rem; font-weight: 500; }
+.history-filters .btn { min-height: 43px; }
+.nav-tabs .nav-link:hover { color: #304cbd !important; }
+.nav-tabs .nav-link:focus-visible, .stat-card[role="button"]:focus-visible { outline: 3px solid #526fe8; outline-offset: 3px; }
+.table th, .table td { vertical-align: middle; }
+.table-responsive { overscroll-behavior-x: contain; }
+.card-header h3, .card-header h4 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+@media (max-width: 575.98px) {
+    .history-filters { width: 100%; }
+    .history-filter { flex: 1 1 5rem; }
+    .history-filter .form-select { width: 100%; min-width: 0; }
+    .history-filters .btn { flex: 0 0 auto; }
+    .table th, .table td { white-space: nowrap; }
+}
+
