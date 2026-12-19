@@ -1,0 +1,16 @@
+name: TimePay health check
+
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request TimePay health endpoint
+        run: curl --fail --silent --show-error --location --retry 3 --retry-delay 10 --max-time 90 https://timepay-1.onrender.com/health
