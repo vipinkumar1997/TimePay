@@ -546,3 +546,30 @@ body.sidebar-collapsed .sidebar-open-toggle { display: inline-flex; }
 .sidebar-logout { padding: .65rem; border-color: rgba(198, 210, 236, .3); border-radius: .65rem; color: #d8e2f5; }
 @media (max-width: 991.98px) { .sidebar-open-toggle { display: inline-flex; } }
 
+
+/* Clock navigation and account menu */
+.clock-toggle { display: inline-flex; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.clock-toggle:focus-visible, .user-menu-toggle:focus-visible { outline: 3px solid #a8baff; outline-offset: 4px; }
+.clock-toggle:hover .logo-clock { box-shadow: 0 0 0 4px rgba(143, 165, 255, .35); }
+body.sidebar-collapsed .logo-lockup .brand-name { display: none; }
+.user-menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid rgba(190, 205, 238, .25); border-radius: 50%; color: #f4f7ff; background: #263959; }
+.user-menu-toggle:hover { background: #385176; }
+.sidebar { background: #eaf0fa; color: #263958; border-right: 1px solid #d6dfed; }
+.sidebar-header { border-bottom-color: #d2ddec; }
+.sidebar-header .sidebar-title { color: #637998; }
+.sidebar-caption { color: #243957; }
+.sidebar-close-toggle { color: #425b7e; background: #fff; border-color: #cbd8eb; }
+.sidebar-close-toggle:hover { color: #fff; background: #506de0; border-color: #506de0; }
+.sidebar .nav-link { color: #3a506f; }
+.sidebar .nav-link i { color: #7188a9; }
+.sidebar .nav-link:hover { color: #243b66 !important; background: #d9e4f4; }
+.sidebar .nav-link:hover i { color: #405c91; }
+.sidebar .nav-link.active, .sidebar .nav-link.active:hover { color: #fff !important; background: #526fe8; }
+.sidebar .nav-link.active i, .sidebar .nav-link.active:hover i { color: #fff; }
+.sidebar-logout { color: #405776; border-color: #b8c9df; }
+.sidebar-logout:hover { color: #fff; background: #405b83; border-color: #405b83; }
+@media (max-width: 991.98px) {
+    body.authenticated:not(.sidebar-open) .logo-lockup .brand-name { display: none; }
+    body.sidebar-open .logo-lockup .brand-name { display: block; }
+}
+
