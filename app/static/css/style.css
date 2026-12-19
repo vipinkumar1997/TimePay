@@ -479,10 +479,10 @@ body { background: #f3f6fb; color: var(--tp-ink); font-family: 'Segoe UI', syste
 .logo-clock-hour { width: 3px; height: 9px; margin-left: -1.5px; }
 .logo-clock-minute { width: 2px; height: 13px; margin-left: -1px; }
 .logo-clock-second { width: 1px; height: 14px; margin-left: -.5px; background: #ffb769; }
-.sidebar { background: #17233c; padding: 1.6rem 1rem; }
+.sidebar { background: #30476b; padding: 1.6rem 1rem; }
 .sidebar-title { color: #92a2c2; font-size: .68rem; }
 .sidebar .nav-link { color: #c4cee1; margin-bottom: .3rem; border-radius: .7rem; }
-.sidebar .nav-link:hover { background: #263758; }
+.sidebar .nav-link:hover { background: #405b83; }
 .sidebar .nav-link.active { background: #526fe8; box-shadow: 0 6px 15px rgba(53, 80, 189, .25); }
 .sidebar .nav-link i { width: 1.25rem; text-align: center; }
 .app-main { padding: 2rem; }
