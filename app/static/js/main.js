@@ -136,7 +136,16 @@ document.addEventListener('DOMContentLoaded', () => {
     syncNavbarHeight();
     window.addEventListener('resize', syncNavbarHeight);
     setupSidebar();
+    document.querySelectorAll('.stat-card[role="button"]').forEach((card) => {
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                card.click();
+            }
+        });
+    });
     setupPageTransitions();
 });
+
 
 

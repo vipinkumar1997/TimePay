@@ -22,7 +22,7 @@
 <div class="row mb-4">
     <!-- OT Hours Card -->
     <div class="col-md-3 col-6 mb-3">
-        <div class="card stat-card bg-gradient-primary shadow h-100 border-0 cursor-pointer" data-bs-toggle="modal" data-bs-target="#otModal" style="cursor: pointer; transition: transform 0.2s;">
+        <div class="card stat-card bg-gradient-primary shadow h-100 border-0 cursor-pointer" role="button" tabindex="0" aria-label="View overtime details" data-bs-toggle="modal" data-bs-target="#otModal" style="cursor: pointer; transition: transform 0.2s;">
             <div class="card-body">
                 <h6 class="text-uppercase mb-2 opacity-75" style="font-size: 0.8rem;">Total OT Hours</h6>
                 <h2 class="fw-bold mb-0">{{ total_ot_hours }}</h2>
@@ -32,7 +32,7 @@
     </div>
     <!-- OT Earnings Card -->
     <div class="col-md-3 col-6 mb-3">
-        <div class="card stat-card bg-gradient-success shadow h-100 border-0 cursor-pointer" data-bs-toggle="modal" data-bs-target="#otModal" style="cursor: pointer; transition: transform 0.2s;">
+        <div class="card stat-card bg-gradient-success shadow h-100 border-0 cursor-pointer" role="button" tabindex="0" aria-label="View overtime details" data-bs-toggle="modal" data-bs-target="#otModal" style="cursor: pointer; transition: transform 0.2s;">
             <div class="card-body">
                 <h6 class="text-uppercase mb-2 opacity-75" style="font-size: 0.8rem;">OT Earnings</h6>
                 <h2 class="fw-bold mb-0">₹{{ "%.0f"|format(total_ot_money) }}</h2>
@@ -42,7 +42,7 @@
     </div>
     <!-- Attendance Card -->
     <div class="col-md-3 col-6 mb-3">
-        <div class="card stat-card bg-gradient-info shadow h-100 border-0 cursor-pointer" data-bs-toggle="modal" data-bs-target="#attendanceModal" style="cursor: pointer; transition: transform 0.2s;">
+        <div class="card stat-card bg-gradient-info shadow h-100 border-0 cursor-pointer" role="button" tabindex="0" aria-label="View attendance details" data-bs-toggle="modal" data-bs-target="#attendanceModal" style="cursor: pointer; transition: transform 0.2s;">
             <div class="card-body">
                 <h6 class="text-uppercase mb-2 opacity-75" style="font-size: 0.8rem;">Attendance</h6>
                 <h2 class="fw-bold mb-0">{{ attendance_days }} <small class="fs-6">Days</small></h2>
@@ -52,7 +52,7 @@
     </div>
     <!-- Salary Card -->
     <div class="col-md-3 col-6 mb-3">
-        <div class="card stat-card bg-dark shadow h-100 border-0 text-white cursor-pointer" data-bs-toggle="modal" data-bs-target="#salaryModal" style="cursor: pointer; transition: transform 0.2s;">
+        <div class="card stat-card bg-dark shadow h-100 border-0 text-white cursor-pointer" role="button" tabindex="0" aria-label="View salary breakdown" data-bs-toggle="modal" data-bs-target="#salaryModal" style="cursor: pointer; transition: transform 0.2s;">
             <div class="card-body">
                 <h6 class="text-uppercase mb-2 opacity-75" style="font-size: 0.8rem;">Total Salary</h6>
                 <h2 class="fw-bold mb-0">₹{{ "%.0f"|format(total_salary) }}</h2>
@@ -286,4 +286,5 @@
     });
 </script>
 {% endblock %}
+
 
