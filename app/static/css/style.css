@@ -462,3 +462,60 @@ body.page-leaving .app-main > .container-fluid {
     }
 }
 
+
+/* TimePay visual refresh */
+:root { --tp-ink: #17233c; --tp-blue: #526fe8; }
+body { background: #f3f6fb; color: var(--tp-ink); font-family: 'Segoe UI', system-ui, sans-serif; }
+.navbar.bg-dark { min-height: 74px; background: #111b30 !important; box-shadow: 0 4px 18px rgba(19, 31, 56, .12); }
+.navbar .container-fluid { padding-inline: 1.5rem; }
+.logo-lockup { gap: 11px; margin-right: 0; text-decoration: none; }
+.brand-name { display: block; color: #fff; font-size: 1.45rem; line-height: .9; font-weight: 750; letter-spacing: -.055em; }
+.brand-name > span { color: #8fa5ff; }
+.brand-name small { display: block; margin-top: 6px; color: #a8b5d1; font-size: .48rem; line-height: 1; font-weight: 700; letter-spacing: .13em; }
+.logo-clock { flex: 0 0 40px; width: 40px; height: 40px; border: 3px solid #a8baff; background: #233457; box-shadow: 0 0 0 3px rgba(143, 165, 255, .14); }
+.logo-clock-ticks { position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
+.logo-clock::after { width: 5px; height: 5px; background: #fff; }
+.logo-clock-hand { background: #fff; }
+.logo-clock-hour { width: 3px; height: 9px; margin-left: -1.5px; }
+.logo-clock-minute { width: 2px; height: 13px; margin-left: -1px; }
+.logo-clock-second { width: 1px; height: 14px; margin-left: -.5px; background: #ffb769; }
+.sidebar { background: #17233c; padding: 1.6rem 1rem; }
+.sidebar-title { color: #92a2c2; font-size: .68rem; }
+.sidebar .nav-link { color: #c4cee1; margin-bottom: .3rem; border-radius: .7rem; }
+.sidebar .nav-link:hover { background: #263758; }
+.sidebar .nav-link.active { background: #526fe8; box-shadow: 0 6px 15px rgba(53, 80, 189, .25); }
+.sidebar .nav-link i { width: 1.25rem; text-align: center; }
+.app-main { padding: 2rem; }
+.app-main > .container-fluid { max-width: 1500px; }
+.dashboard-eyebrow { color: #687da4; font-size: .7rem; font-weight: 750; letter-spacing: .14em; margin-bottom: .55rem; }
+.dashboard-header h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); letter-spacing: -.035em; }
+.dashboard-header p { margin-top: .4rem; }
+.card { border-radius: 16px; box-shadow: 0 8px 28px rgba(29, 45, 78, .07) !important; }
+.card:not(.stat-card):hover { transform: none; }
+.card-header { border-bottom: 1px solid #edf0f6; border-radius: 16px 16px 0 0 !important; }
+.card-header h5 { color: var(--tp-ink) !important; font-size: 1rem; font-weight: 700; }
+.stat-card { min-height: 130px; }
+.stat-card .card-body { padding: 1.35rem; }
+.stat-card h6 { font-weight: 650; letter-spacing: .05em; }
+.stat-card h2 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+.stat-icon { opacity: .16; }
+.bg-gradient-primary { background: linear-gradient(135deg, #5777ed, #405cce); }
+.bg-gradient-success { background: linear-gradient(135deg, #1ba88a, #138870); }
+.bg-gradient-info { background: linear-gradient(135deg, #3b9bbb, #297e9e); }
+.stat-card.bg-dark { background: linear-gradient(135deg, #34466b, #1a2946) !important; }
+.btn-primary { background: #526fe8; border-color: #526fe8; }
+.btn-primary:hover { background: #405dcd; border-color: #405dcd; }
+.quick-action-btn { padding: .8rem 1rem; font-size: .82rem; letter-spacing: .02em; text-transform: none; }
+.form-control, .form-select { border-radius: .65rem; padding: .65rem .85rem; }
+.form-control:focus, .form-select:focus, .btn:focus-visible, a:focus-visible { outline: 3px solid #a8baff; outline-offset: 2px; }
+@media (max-width: 991.98px) { .app-main { padding: 1.25rem; } }
+@media (max-width: 575.98px) {
+    .navbar .container-fluid { padding-inline: .75rem; }
+    .logo-clock { flex-basis: 36px; width: 36px; height: 36px; }
+    .brand-name { font-size: 1.25rem; }
+    .dashboard-header { align-items: flex-start !important; gap: 1rem; flex-wrap: wrap; }
+    .app-main { padding: 1rem .7rem; }
+    .stat-card .card-body { padding: 1rem; }
+    .stat-icon { right: 12px; font-size: 2rem !important; }
+}
+
