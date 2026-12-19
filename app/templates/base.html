@@ -21,13 +21,14 @@
                     <span class="visually-hidden">Toggle navigation</span>
                 </button>
                 {% endif %}
-                <a class="navbar-brand" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">
+                <a class="navbar-brand logo-lockup" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">
                     <img src="{{ url_for('static', filename='images/timepay-logo.png') }}" alt="TimePay" class="brand-logo">
+                    <span class="logo-clock" data-live-clock role="img" aria-label="Current local time">
+                        <span class="logo-clock-hand logo-clock-hour" data-clock-hour></span>
+                        <span class="logo-clock-hand logo-clock-minute" data-clock-minute></span>
+                        <span class="logo-clock-hand logo-clock-second" data-clock-second></span>
+                    </span>
                 </a>
-                <span class="live-clock">
-                    <i class="fas fa-clock me-1" aria-hidden="true"></i>
-                    <time data-live-clock>--:--:--</time>
-                </span>
             </div>
             <div class="d-flex align-items-center gap-2">
                 {% if current_user.is_authenticated %}
