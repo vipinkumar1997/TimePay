@@ -11,31 +11,31 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </head>
-<body>
+<body{% if current_user.is_authenticated %} class="authenticated"{% endif %}>
     <nav class="navbar navbar-dark bg-dark shadow-sm py-2">
         <div class="container-fluid">
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                {% if current_user.is_authenticated %}
-                <button class="sidebar-open-toggle" type="button" id="sidebarToggle" aria-controls="appSidebar" aria-expanded="true" aria-label="Open navigation">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
-                    <span class="visually-hidden">Toggle navigation</span>
-                </button>
-                {% endif %}
-                <a class="navbar-brand logo-lockup" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">
-                    <span class="logo-clock" data-live-clock role="img" aria-label="Current local time">
-                        <span class="logo-clock-ticks" aria-hidden="true"></span>
-                        <span class="logo-clock-hand logo-clock-hour" data-clock-hour></span>
-                        <span class="logo-clock-hand logo-clock-minute" data-clock-minute></span>
-                        <span class="logo-clock-hand logo-clock-second" data-clock-second></span>
-                    </span>
+                <div class="logo-lockup">
+                    {% if current_user.is_authenticated %}
+                    <button class="clock-toggle" type="button" id="sidebarToggle" aria-controls="appSidebar" aria-expanded="true" aria-label="Toggle navigation">
+                    {% else %}
+                    <a class="clock-toggle" href="{{ url_for('login') }}" aria-label="TimePay login">
+                    {% endif %}
+                        <span class="logo-clock" data-live-clock role="img" aria-label="Current local time">
+                            <span class="logo-clock-ticks" aria-hidden="true"></span>
+                            <span class="logo-clock-hand logo-clock-hour" data-clock-hour></span>
+                            <span class="logo-clock-hand logo-clock-minute" data-clock-minute></span>
+                            <span class="logo-clock-hand logo-clock-second" data-clock-second></span>
+                        </span>
+                    {% if current_user.is_authenticated %}</button>{% else %}</a>{% endif %}
                     <span class="brand-name">Time<span>pay</span><small>TIME &amp; ATTENDANCE</small></span>
-                </a>
+                </div>
             </div>
             <div class="d-flex align-items-center gap-2">
                 {% if current_user.is_authenticated %}
                 <div class="dropdown">
-                    <button class="btn btn-dark dropdown-toggle text-white" type="button" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-user-circle me-1" aria-hidden="true"></i>{{ current_user.username }}
+                    <button class="user-menu-toggle" type="button" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu">
+                        <i class="fas fa-user" aria-hidden="true"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                         <li><a class="dropdown-item" href="{{ url_for('profile') }}">My Profile</a></li>
@@ -107,5 +107,6 @@
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
+
 
 
